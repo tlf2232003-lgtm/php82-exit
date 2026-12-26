@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>PHP82Exit — Offline PHP 8.2 EOL Project ZIP Scanner (Docker, CI, Cron &amp; Composer)</title>
+  <meta name="description" content="PHP 8.2 security support ends Dec 31, 2026. Scan your project ZIP 100% offline to find hardcoded 8.2 pins across Dockerfile, docker-compose, composer.json, CI matrices, cron jobs, and CLI workers with zero upload.">
+  <link rel="canonical" href="https://tlf2232003-lgtm.github.io/php82-exit/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tlf2232003-lgtm.github.io/php82-exit/">
+  <meta property="og:title" content="PHP82Exit — Offline PHP 8.2 EOL Project ZIP Scanner (Docker, CI, Cron &amp; Composer)">
+  <meta property="og:description" content="PHP 8.2 security support ends Dec 31, 2026. Scan your project ZIP 100% offline to find hardcoded 8.2 pins across Dockerfile, docker-compose, composer.json, CI matrices, cron jobs, and CLI workers with zero upload.">
+  <meta property="og:image" content="https://tlf2232003-lgtm.github.io/php82-exit/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PHP82Exit — Offline PHP 8.2 EOL Project ZIP Scanner (Docker, CI, Cron &amp; Composer)">
+  <meta name="twitter:description" content="PHP 8.2 security support ends Dec 31, 2026. Scan your project ZIP 100% offline to find hardcoded 8.2 pins across Dockerfile, docker-compose, composer.json, CI matrices, cron jobs, and CLI workers with zero upload.">
+  <meta name="twitter:image" content="https://tlf2232003-lgtm.github.io/php82-exit/assets/og-image.png">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "PHP82Exit \u2014 Offline PHP 8.2 Hardcoded Pin Auditor (Dec 31, 2026 Security EOL)", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web (100% Offline Static HTML)", "url": "https://tlf2232003-lgtm.github.io/php82-exit/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "100% offline project ZIP and config auditor that finds hardcoded PHP 8.2 pins across Docker, cron, CLI workers, FPM sockets, CI matrices, and composer.json before PHP 8.2 security support ends Dec 31, 2026."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will my PHP 8.2 containers stop working on December 31, 2026?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your existing containers and servers keep running, but upstream php.net security patching for PHP 8.2 ends December 31, 2026. PHP 8.3 receives security fixes until Dec 31, 2027, and PHP 8.4 until Dec 31, 2028."}}, {"@type": "Question", "name": "How is PHP82Exit different from TecAdmin Stack Checker, Ryz Labs EOL Radar, or CyberNative?", "acceptedAnswer": {"@type": "Answer", "text": "Those free tools check individual Dockerfiles or composer.json files. PHP82Exit runs 100% offline on an entire project ZIP to catch easily missed PHP 8.2 pins in crontabs, Supervisor/systemd CLI workers, Nginx/FPM sockets, and CI matrices \u2014 without uploading code."}}, {"@type": "Question", "name": "Does PHP82Exit run Composer inside the browser?", "acceptedAnswer": {"@type": "Answer", "text": "No. PHP82Exit inspects composer.json constraints (and explains that composer.lock records resolved packages) and gives you exact local commands like 'composer why-not php 8.4.0' to run in your own terminal."}}]}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-badge">PHP82</span>
+        <span>Offline PHP 8.2 Project ZIP &amp; Ops Pin Auditor</span>
+      </div>
+      <div class="pill-row">
+        <span class="pill good">100% Offline · connect-src 'none'</span>
+        <span class="pill">Zero Code Uploads</span>
+        <span id="proStatusBadge" class="pill warn">FREE MODE</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Find Every Hardcoded PHP 8.2 Pin Before Security Support Ends Dec 31</h1>
+      <p class="lead">
+        Your containers will not stop on <strong>Dec 31, 2026</strong>, but upstream PHP 8.2 security patches will (PHP 8.3 runs through Dec 31, 2027 and PHP 8.4 through Dec 31, 2028). Existing browser tools like TecAdmin Stack Checker, Ryz Labs EOL Deadline Radar, and CyberNative check single manifests — drop a full project <code>.zip</code> locally in <strong>PHP82Exit</strong> (100% offline, zero upload) to catch overlooked 8.2 pins in <strong>cron jobs, CLI workers, CI matrices, FPM sockets, Dockerfiles, and <code>composer.json</code> constraints</strong>, plus copyable local upgrade commands.
+      </p>
+
+      <div class="fact-strip">
+        <div class="fact-card">
+          <div class="label">PHP 8.2 Security EOL</div>
+          <div class="value" id="eolCountdown">4 days left</div>
+          <div class="note">Dec 31, 2026 — upstream patching stops; containers do not shut off automatically.</div>
+        </div>
+        <div class="fact-card">
+          <div class="label">Upgrade Targets</div>
+          <div class="value">PHP 8.3 / PHP 8.4</div>
+          <div class="note">Security support until Dec 31, 2027 (8.3) and Dec 31, 2028 (8.4).</div>
+        </div>
+        <div class="fact-card">
+          <div class="label">Dec 17, 2026 Security Release</div>
+          <div class="value">8.2.37 (15 Fixes)</div>
+          <div class="note">5 rated Critical (CVSS 4.0) requiring non-default/uncommon setups; 2 mod_php bugs do not affect PHP-FPM/CGI.</div>
+        </div>
+        <div class="fact-card">
+          <div class="label">Reporting WordPress Context</div>
+          <div class="value">~21.5% on PHP 8.2</div>
+          <div class="note">Third-party citations of WordPress.org stats (21.8% Dec 11, 21.5% Dec 21, 2026) — reporting WP sites only, not all PHP sites.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="auditor">
+      <h2>1. Drop Project ZIP or Ops Config Files (100% Offline)</h2>
+      <p class="sub">Skips <code>vendor/</code>, <code>node_modules/</code>, and <code>.git/</code> automatically. Inspects Dockerfiles, Compose, <code>composer.json</code>, CI workflows, crontabs, Supervisor/systemd workers, and Nginx/FPM configs locally.</p>
+
+      <div class="grid-2 no-print">
+        <div class="field">
+          <label for="fileInput">Select Project .zip or Config Files</label>
+          <input id="fileInput" type="file" multiple accept=".zip,.json,.lock,.yml,.yaml,.conf,.sh,.txt,.toml,.service,.timer">
+        </div>
+        <div class="field">
+          <label for="targetPhp">Target PHP Version for Remediation Notes</label>
+          <select id="targetPhp">
+            <option value="8.4">PHP 8.4 (security support thru Dec 31, 2028)</option>
+            <option value="8.3">PHP 8.3 (security support thru Dec 31, 2027)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field no-print" style="margin-top:12px;">
+        <label for="pasteInput">Or Paste Config / composer.json / Crontab Snippet</label>
+        <textarea id="pasteInput" placeholder="Paste Dockerfile, composer.json, CI YAML, or crontab lines here..."></textarea>
+      </div>
+      <div class="btn-row no-print">
+        <button type="button" id="loadSampleBtn">Load Sample Multi-File Repo (7 Files)</button>
+        <button type="button" class="primary" id="scanPasteBtn">Scan Pasted Snippet Offline</button>
+        <button type="button" id="exportMdBtn">Download Audit Report (.md, Free)</button>
+        <button type="button" id="printBtn">Print / Save 1-Page PDF</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="k-label">Total PHP 8.2 Pins Found</div>
+          <div class="k-val" id="kpiTotal">0</div>
+          <div class="k-sub" id="kpiFiles">0 config/repo file(s) audited</div>
+        </div>
+        <div class="kpi danger">
+          <div class="k-label">High-Priority Pins</div>
+          <div class="k-val" id="kpiHigh">0</div>
+          <div class="k-sub">Docker / FPM / Cron / CI / platform.php</div>
+        </div>
+        <div class="kpi warn">
+          <div class="k-label">Often-Missed Ops Pins</div>
+          <div class="k-val" id="kpiHidden">0</div>
+          <div class="k-sub">Cron, CLI workers, FPM sockets, CI matrix</div>
+        </div>
+      </div>
+
+      <div id="limitNote" class="banner warn" style="display:none;"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Severity &amp; Category</th>
+              <th>File : Line</th>
+              <th>Matched Snippet</th>
+              <th>Upgrade Action</th>
+            </tr>
+          </thead>
+          <tbody id="findingsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="composer-check">
+      <h2>2. Local Composer Dependency Verification Commands</h2>
+      <p class="sub">Version constraints live in <code>composer.json</code> (while <code>composer.lock</code> records already-resolved packages). Run these commands locally in your terminal — PHP82Exit never pretends to execute Composer inside your browser.</p>
+      <pre class="code-block" id="composerCmdBlock"></pre>
+    </section>
+
+    <section class="panel pro-box" id="pro-section">
+      <h2>3. Full Repo Remediation Matrix &amp; Offline Exports <span class="pro-badge">PRO · $19 ONE-TIME</span></h2>
+      <p class="sub">Auditing monorepos or client fleets? Unlock unlimited findings across large project ZIPs, CSV Remediation Matrix export, Full Upgrade Runbook (<code>.md</code>), and PHP 8.2 / 8.3 EOL <code>.ics</code> calendar reminders.</p>
+
+      <div id="proUnlockArea" class="no-print">
+        <div class="btn-row">
+          <a id="buyProBtn" class="btn primary" href="#pro-section">Get Offline Pro ZIP ($19 one-time)</a>
+        </div>
+        <div class="unlock-row">
+          <input id="proCodeInput" type="text" placeholder="Enter unlock code (PHP82-PRO-XXXX)">
+          <button type="button" id="unlockProBtn">Unlock Pro Locally</button>
+        </div>
+        <div id="proUnlockMsg" style="font-size:0.84rem;color:var(--muted);margin-top:8px;"></div>
+      </div>
+
+      <div id="proExportsArea" style="display:none;margin-top:14px;">
+        <div class="btn-row no-print">
+          <button type="button" class="primary" id="exportProCsvBtn">Download Remediation Matrix (.csv)</button>
+          <button type="button" id="exportProMdBtn">Download Full Upgrade Runbook (.md)</button>
+          <button type="button" id="exportProIcsBtn">Download PHP EOL Reminders (.ics)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="faq">
+      <h2>Verified Facts &amp; FAQ</h2>
+      <div class="faq-item">
+        <h3>Does the Dec 17, 2026 security release mean every PHP 8.2 site is remotely exploitable?</h3>
+        <p>No. PHP 8.2.37 (alongside 8.3.38, 8.4.29, 8.5.14, 8.6.1) fixed 15 vulnerabilities, with 5 rated Critical (CVSS 4.0) by PHP. The PHP Security Team clarified that the Critical items require non-default configurations or uncommon environments, and two <code>mod_php</code> issues do not affect PHP-FPM or PHP-CGI. Upgrading still matters because upstream patching for 8.2 stops after Dec 31, 2026.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why check cron, CLI workers, and CI matrices separately?</h3>
+        <p>Teams frequently bump their main Dockerfile or FPM pool to PHP 8.3/8.4 while leaving <code>/usr/bin/php8.2</code> in crontabs, Supervisor queue workers, Nginx FPM sockets, or GitHub Actions matrices. PHP82Exit catches all of them in one local ZIP scan.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      PHP82Exit is an independent, 100% offline audit utility. Not affiliated with The PHP Group. Always test upgrades in staging before switching production FPM pools.
+    </div>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/affiliates.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
